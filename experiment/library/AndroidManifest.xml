@@ -1,0 +1,20 @@
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
+    <application android:icon="@drawable/bacam" android:theme="@style/Bacam" tools:replace="android:theme" android:name="${speechApp}" android:fullBackupContent="false" android:dataExtractionRules="@xml/private_library">
+        <activity android:name=".MainActivity" android:exported="${cameraExported}" tools:replace="android:exported">
+            <intent-filter tools:node="removeAll"/>
+        </activity>
+        <activity android:name=".data.ReaderActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".data.PdfService" android:exported="false"
+            android:isolatedProcess="true" android:process=":pdf"/>
+        <service android:name=".speech.SpeechService" android:exported="false" android:process=":speech"/>
+        <service android:name=".speech.IndonesianSpeechService" android:exported="false" android:process=":speech"/>
+        <activity android:name=".data.ScriptActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
+    </application>
+</manifest>

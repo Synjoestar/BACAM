@@ -1,0 +1,19 @@
+<resources>
+    <style name="IndigoDialog" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:colorAccent">#E2E8F0</item>
+        <item name="android:colorBackground">#1E2330</item>
+        <item name="android:textColorPrimary">#F1F5F9</item>
+        <item name="android:textColorSecondary">#94A3B8</item>
+        <item name="android:windowBackground">@drawable/indigo_dialog</item>
+    </style>
+    <style name="Bacam" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#E2E8F0</item>
+        <item name="android:alertDialogTheme">@style/IndigoDialog</item>
+        <item name="android:windowBackground">#0D0F14</item>
+        <item name="android:colorBackground">#0D0F14</item>
+        <item name="android:textColorPrimary">#F1F5F9</item>
+        <item name="android:textColorSecondary">#94A3B8</item>
+        <item name="android:fontFamily">@font/inter</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:name="${speechApp}">
+        <service android:name=".speech.SpeechService" android:exported="false" android:process=":speech"/>
+        <service android:name=".speech.IndonesianSpeechService" android:exported="false" android:process=":speech"/>
+    </application>
+</manifest>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="about_bacam">Tentang BACAM</string>
+    <string name="creator_credit">Dibuat oleh %1$s\nVersi %2$s</string>
+    <string name="profile_unavailable">Tidak ada aplikasi untuk membuka %1$s</string>
+    <string name="create_script">+ Buat</string>
+    <string name="script_changed">Naskah sudah berubah. Pilih lagi.</string>
+    <string name="script_open_error">Naskah gagal dibuka.</string>
+    <string name="script_searching">Mencari naskah…</string>
+    <string name="script_search_failed">Pencarian gagal. Coba lagi.</string>
+    <plurals name="extra_tag_count">
+        <item quantity="one">+%1$d tag</item>
+        <item quantity="other">+%1$d tag</item>
+    </plurals>
+    <string name="flip_camera">Ganti</string>
+    <string name="script_counts">%1$s kata · %2$s/%3$s</string>
+</resources>

@@ -1,0 +1,96 @@
+plugins { id 'com.android.application' version '9.2.1' }
+
+def mode = providers.gradleProperty('audioExperiment').orElse('stable').get()
+if (!(mode in ['stable', 'alpha', 'tap', 'speech', 'live'])) throw new GradleException('Unknown audio experiment')
+def bacam = providers.gradleProperty('bacamPackage').isPresent()
+if (bacam && mode != 'live') throw new GradleException('BACAM requires -PaudioExperiment=live')
+def experimental = mode != 'stable'
+def speech = mode in ['speech', 'live']
+def cameraVersion = mode in ['alpha', 'tap', 'live'] ? '1.8.0-alpha01' : '1.7.0'
+if (bacam) layout.buildDirectory.set(rootProject.file('build/bacam'))
+else if (speech) layout.buildDirectory.set(rootProject.file("build/$mode"))
+else if (experimental) layout.buildDirectory.set(file("build/$mode"))
+
+android {
+    namespace 'id.surya.smartteleprompter'
+    compileSdk 37
+    if (mode == 'live') buildFeatures.buildConfig = true
+    defaultConfig {
+        applicationId (bacam ? 'id.surya.bacam' : 'id.surya.smartteleprompter')
+        manifestPlaceholders.cameraExported = 'true'
+        manifestPlaceholders.readerLabel = mode == 'live' ? 'BACAM' : 'Uji Rekaman'
+        minSdk 29
+        targetSdk 37
+        if (mode == 'live') buildConfigField 'boolean', 'TEMPO_ONLY', bacam.toString()
+        versionCode (bacam ? 38 : 1)
+        versionName (bacam ? '1.0.0' : '0.1-control')
+    }
+    if (mode == 'tap') {
+        sourceSets.main.kotlin.srcDirs('../experiment/audio', '../experiment/android', '../experiment/tap')
+        sourceSets.test.kotlin.srcDirs('../experiment/test', '../experiment/androidTest')
+    } else if (mode == 'live') {
+        sourceSets.debug.kotlin.srcDirs('../experiment/android', '../experiment/live', '../experiment/library/src')
+        sourceSets.debug.java.srcDir '../experiment/library/java'
+        sourceSets.debug.res.srcDir '../experiment/library/res'
+        sourceSets.testDebug.kotlin.srcDirs('../experiment/test', '../experiment/androidTest', '../experiment/library/test')
+        defaultConfig.javaCompileOptions.annotationProcessorOptions {
+            arguments += ["room.schemaLocation": file("schemas").absolutePath]
+        }
+        if (bacam) {
+            sourceSets.release.kotlin.srcDirs('../experiment/android', '../experiment/live', '../experiment/library/src',
+                '../experiment/speech/src', '../experiment/audio')
+            sourceSets.release.java.srcDir '../experiment/library/java'
+            sourceSets.release.res.srcDirs('../experiment/library/res', 'src/debug/res')
+            sourceSets.release.manifest.srcFile '../experiment/tempo/AndroidManifest.xml'
+            buildTypes.release.manifestPlaceholders.cameraExported = 'false'
+        } else sourceSets.release.kotlin.srcDir 'src/control'
+    } else {
+        if (speech) sourceSets.debug.kotlin.srcDir '../experiment/fixture'
+        sourceSets.main.kotlin.srcDir 'src/control'
+    }
+    if (speech) {
+        sourceSets.debug.kotlin.srcDirs('../experiment/speech/src', '../experiment/audio')
+        sourceSets.testDebug.kotlin.srcDir '../experiment/speech/test'
+        defaultConfig.manifestPlaceholders.speechApp = mode == 'live' ?
+            'id.surya.smartteleprompter.recording.LiveApplication' : 'id.surya.smartteleprompter.speech.ProbeApplication'
+        if (!bacam) sourceSets.debug.kotlin.srcDir '../experiment/speech/runtime'
+        def manifest = bacam ? 'tempo' : (mode == 'live' ? 'library' : 'speech')
+        sourceSets.debug.manifest.srcFile "../experiment/$manifest/AndroidManifest.xml"
+    }
+    buildTypes { debug { applicationIdSuffix (experimental ? ".debug.$mode" : ".debug") } }
+}
+
+dependencies {
+    if (speech) debugImplementation 'com.google.android.material:material:1.12.0'
+    if (bacam) releaseImplementation 'com.google.android.material:material:1.12.0'
+    if (mode == 'live') {
+        debugImplementation 'androidx.room:room-runtime:2.7.2'
+        debugImplementation 'androidx.datastore:datastore-preferences:1.1.1'
+        debugAnnotationProcessor 'androidx.room:room-compiler:2.7.2'
+        if (bacam) {
+            releaseImplementation 'androidx.room:room-runtime:2.7.2'
+            releaseImplementation 'androidx.datastore:datastore-preferences:1.1.1'
+            releaseAnnotationProcessor 'androidx.room:room-compiler:2.7.2'
+        }
+    }
+    if (speech && !bacam) {
+        def aar = rootProject.file('build/sherpa.aar')
+        def hash = java.security.MessageDigest.getInstance('SHA-256')
+        aar.withInputStream { input ->
+            new java.security.DigestInputStream(input, hash).transferTo(OutputStream.nullOutputStream())
+        }
+        if (hash.digest().encodeHex().toString() != '1a0408dd0b315e20c2f7a340476c56e5581e923f44e0dc38e9f7750640905efc') {
+            throw new GradleException('Unexpected Sherpa v2.0.4 AAR')
+        }
+        debugImplementation files(aar)
+    }
+    implementation 'androidx.activity:activity:1.12.4'
+    ['camera-camera2', 'camera-lifecycle', 'camera-video', 'camera-view'].each {
+        implementation "androidx.camera:${it}:$cameraVersion"
+    }
+    testImplementation 'junit:junit:4.13.2'
+}
+
+
+
+

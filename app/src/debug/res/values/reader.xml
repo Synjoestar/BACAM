@@ -1,0 +1,21 @@
+<resources>
+    <string name="reader_unavailable">Suara tidak tersedia. Pilih Tempo.</string>
+    <string name="reader_matching">Mencocokkan teks</string>
+    <string name="reader_following">Mengikuti suara</string>
+    <string name="reader_end">Akhir naskah</string>
+    <string name="reader_previous">Baris sebelumnya</string>
+    <string name="reader_next">Baris berikutnya</string>
+    <string name="reader_line">Teks dijeda · Baris %1$d dari %2$d</string>
+    <string name="reader_adjust">Atur teks</string>
+    <string name="reader_sheet">Pengaturan</string>
+    <string name="reader_defaults">↺\u2002Gunakan 40 sp, 1,0 dan 50%</string>
+    <string name="reader_video_title">Kualitas dan cermin video</string>
+    <string name="reader_video_detail">Resolusi dan arah gambar</string>
+    <string name="reader_preview">Baca dengan santai.</string>
+    <string name="reader_value">%1$s · %2$s</string>
+    <string name="reader_contrast">Kontras terlalu rendah. Pilih teks gelap di latar putih atau teks terang di latar gelap.</string>
+    <string name="reader_line_backing">BACAM menyesuaikan latar di balik tulisan agar teks tetap terbaca.</string>
+    <string name="reader_reset_colors">↺\u2002Atur ulang warna</string>
+    <string name="reader_help">Kecepatan berlaku untuk Ikuti suara dan Tempo otomatis. Turunkan sensitivitas jika suara sekitar menggerakkan teks.</string>
+    <string name="reader_voice_drag">Menunggu ucapan · Geser untuk koreksi</string>
+</resources>
